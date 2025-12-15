@@ -1,0 +1,26 @@
+# <!-- Powered by BMAD™ Core -->
+bundle:
+  name: Creative Writing Team
+  icon: ✍️
+  description: Complete creative writing team for fiction, narrative design, and storytelling projects
+agents:
+  - plot-architect
+  - character-psychologist
+  - world-builder
+  - editor
+  - beta-reader
+  - dialog-specialist
+  - narrative-designer
+  - genre-specialist
+  - book-critic
+  - cover-designer
+  - bmad-orchestrator
+workflows:
+  - novel-writing
+  - novel-greenfield
+  - novel-serial
+  - novel-snowflake
+  - screenplay-development
+  - short-story-creation
+  - series-planning
+  - book-cover-design

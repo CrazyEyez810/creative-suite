@@ -1,0 +1,82 @@
+# CW Module Config Schema
+# Validates that config.yaml contains all required fields
+
+schema:
+  version: 1.0
+  module: cw
+
+required:
+  # Core BMAD fields
+  - field: user_name
+    description: User's display name for agent greetings
+    type: string
+
+  - field: communication_language
+    description: Language for agent communication
+    type: string
+    default: English
+
+  - field: bmad_folder
+    description: BMAD installation folder
+    type: string
+    default: .bmad
+
+  - field: output_folder
+    description: Base output folder for documents
+    type: path
+
+  # CW-specific folders (required by agents)
+  - field: creative_output_folder
+    description: Root folder for all creative writing outputs
+    type: path
+    used_by: [all agents]
+
+  - field: feedback_folder
+    description: Folder for feedback and review documents
+    type: path
+    used_by: [beta-reader, book-critic]
+
+  - field: characters_folder
+    description: Folder for character profiles
+    type: path
+    used_by: [character-psychologist, dialog-specialist]
+
+  - field: worldbuilding_folder
+    description: Folder for world-building documents
+    type: path
+    used_by: [world-builder, character-psychologist]
+
+  - field: outlines_folder
+    description: Folder for story outlines and genre analysis
+    type: path
+    used_by: [plot-architect, genre-specialist]
+
+  - field: scenes_folder
+    description: Folder for scene lists and breakdowns
+    type: path
+    used_by: [narrative-designer]
+
+  - field: chapters_folder
+    description: Folder for chapter drafts and edits
+    type: path
+    used_by: [editor]
+
+  - field: cover_design_folder
+    description: Folder for cover design materials
+    type: path
+    used_by: [cover-designer]
+
+optional:
+  - field: document_output_language
+    description: Language for generated documents
+    type: string
+    default: English
+
+  - field: agent_sidecar_folder
+    description: Folder for agent memory/sidecar files
+    type: path
+
+  - field: install_user_docs
+    description: Whether to install user documentation
+    type: boolean
+    default: true

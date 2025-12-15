@@ -1,0 +1,131 @@
+# Visual Production Companion Module Installation Configuration
+# BMAD v6 Installation Infrastructure
+# Module Code: vpc
+# Version: 1.0.0
+
+# Module metadata
+code: vpc
+name: 'Visual Production Companion'
+version: '1.0.0'
+default_selected: true
+author: 'cr4zy3y3z'
+description: 'Creative Production Studio for AI-assisted filmmaking. Complete production pipeline from script analysis to final delivery with specialized agents for every aspect of production.'
+
+# Welcome message during installation
+prompt:
+  - '🎬 Welcome to the Visual Production Companion!'
+  - ''
+  - 'Transform your AI into a complete film production studio with:'
+  - '  • 8 specialized production agents (Director, Cinematographer, Sound Designer, etc.)'
+  - '  • 10 production workflows (Scene Breakdown, AI Generation, Quality Review)'
+  - '  • Complete pre-production to post-production pipeline'
+  - '  • Built for AI-assisted filmmaking and animation'
+  - ''
+  - 'Perfect for independent creators working with AI generation tools!'
+
+# Core configuration values (automatically inherited from installer)
+## user_name - User's name for personalization
+## communication_language - Language for AI communication
+## document_output_language - Language for generated documents
+## output_folder - Base output folder for documents
+## bmad_folder - .bmad directory location
+
+# Module-specific configuration fields
+
+# INTERACTIVE: Ask user where production outputs should be saved
+production_output:
+  prompt: 'Where should production outputs be saved?'
+  default: 'docs/production'
+  result: '{project-root}/{value}'
+  description: 'Main folder for all production outputs'
+
+# STATIC: Derived output folders (no user prompt needed)
+scene_breakdowns_path:
+  result: '{production_output}/scene-breakdowns'
+
+shot_specs_path:
+  result: '{production_output}/shot-specs'
+
+asset_specs_path:
+  result: '{production_output}/asset-specs'
+
+generation_sessions_path:
+  result: '{production_output}/generation-sessions'
+
+production_schedules_path:
+  result: '{production_output}/production-schedules'
+
+quality_reviews_path:
+  result: '{production_output}/quality-reviews'
+
+sound_design_path:
+  result: '{production_output}/sound-design'
+
+continuity_checks_path:
+  result: '{production_output}/continuity-checks'
+
+prompt_optimizations_path:
+  result: '{production_output}/prompt-optimizations'
+
+notion_exports_path:
+  result: '{production_output}/notion-exports'
+
+# STATIC: Module paths
+module_path:
+  result: '{project-root}/{bmad_folder}/vpc'
+
+agents_path:
+  result: '{module_path}/agents'
+
+workflows_path:
+  result: '{module_path}/workflows'
+
+data_path:
+  result: '{module_path}/data'
+
+# INTERACTIVE: Production settings
+default_scene_numbering:
+  prompt: 'Enable automatic scene numbering?'
+  default: true
+  result: '{value}'
+  description: 'Automatically number scenes in production documents'
+
+default_shot_naming_convention:
+  prompt: 'Shot naming convention?'
+  default: 'scene-shot'
+  result: '{value}'
+  description: 'Format for shot naming (e.g., 001-010)'
+  single-select:
+    - value: 'scene-shot'
+      label: 'Scene-Shot (001-010) - Standard format'
+    - value: 'sequential'
+      label: 'Sequential (S0001) - Simple numbering'
+    - value: 'descriptive'
+      label: 'Descriptive (EXT-FOREST-001) - Location-based'
+
+enable_notion_integration:
+  prompt: 'Enable Notion integration? (requires Notion API setup)'
+  default: false
+  result: '{value}'
+  description: 'Export production documents to Notion'
+
+# STATIC: Module metadata
+module_version:
+  result: '1.0.0'
+
+module_code:
+  result: 'vpc'
+
+module_name:
+  result: 'Visual Production Companion'
+
+slashPrefix:
+  result: 'vpc'
+
+# Installation notes
+installation_notes:
+  - 'All agents will be available as: /bmad:vpc:agents:{agent-name}'
+  - 'All workflows will be available as: /bmad:vpc:workflows:{workflow-name}'
+  - 'Configuration can be customized in: {project-root}/{bmad_folder}/vpc/config.yaml'
+  - 'Start with: /bmad:vpc:agents:director for guided production workflows'
+  - 'Note: Agent files are in YAML format and may need compilation to .md format'

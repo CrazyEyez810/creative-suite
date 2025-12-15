@@ -1,0 +1,82 @@
+# <!-- Powered by BMAD™ Core -->
+# Base Template for CW Module
+# All templates can extend this to inherit common structure
+---
+template:
+  id: base-template
+  name: Base Document Template
+  version: 1.0
+  description: Base template with common structure for all CW documents
+
+  # Default output settings (can be overridden)
+  output:
+    format: markdown
+
+  # Default workflow settings (can be overridden)
+  workflow:
+    elicitation: true
+    allow_skip: false
+
+# Common sections that can be inherited
+base_sections:
+  # Document header - included in all documents
+  - id: header
+    title: Document Header
+    auto_generate: true
+    content: |
+      # {{document_title}}
+
+      **Created:** {{date}}
+      **Project:** {{project_name}}
+      **Author:** {{user_name}}
+      ---
+
+  # Metadata section - common to many document types
+  - id: metadata
+    title: Metadata
+    instruction: |
+      Document metadata:
+      - Version/revision
+      - Status (draft/review/final)
+      - Related documents
+      - Tags/categories
+    optional: true
+
+  # Notes section - common footer
+  - id: notes
+    title: Additional Notes
+    instruction: |
+      Capture any additional information:
+      - Open questions
+      - Future considerations
+      - References and sources
+    optional: true
+
+# Inheritance instructions for template processors
+inheritance:
+  description: |
+    To extend this base template, add to your template:
+
+    ```yaml
+    extends: base-template
+
+    # Override specific base settings
+    template:
+      id: your-template-id
+      name: Your Template Name
+      output:
+        filename: "{{variable}}-your-doc.md"
+
+    # Your sections will be inserted between header and notes
+    sections:
+      - id: your-section
+        title: Your Section
+        instruction: |
+          Your instructions here
+    ```
+
+  merge_behavior:
+    - header section is prepended automatically
+    - notes section is appended automatically
+    - metadata section is optional, include by adding `include_metadata: true`
+    - child template sections replace base sections with same id

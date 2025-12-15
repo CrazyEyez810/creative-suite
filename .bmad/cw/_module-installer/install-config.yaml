@@ -1,0 +1,164 @@
+# Creative Writing Studio Module Installation Configuration
+# BMAD v6 Installation Infrastructure
+# Module Code: cw
+# Version: 2.0.0
+
+# Module metadata
+code: cw
+name: 'Creative Writing Studio'
+version: '2.0.0'
+default_selected: true
+author: 'cr4zy3y3z'
+description: 'Comprehensive AI-powered creative writing framework with specialized agents, workflows, and tools for fiction writers, screenwriters, and narrative designers.'
+
+# Welcome message during installation
+prompt:
+  - '📚 Welcome to the Creative Writing Studio!'
+  - ''
+  - 'Transform your AI into a complete creative writing studio with:'
+  - '  • 11 specialized writing agents (Plot Architect, Character Psychologist, Editor, etc.)'
+  - '  • 8 complete workflows (Novel, Screenplay, Web Serial, Series Planning)'
+  - '  • 27 quality checklists (Genre-specific, Technical, Publishing)'
+  - '  • 26 writing tasks and 8 professional templates'
+  - ''
+  - 'Perfect for novelists, screenwriters, and narrative designers!'
+
+# Core configuration values (automatically inherited from installer)
+## user_name - User's name for personalization
+## communication_language - Language for AI communication
+## document_output_language - Language for generated documents
+## output_folder - Base output folder for documents
+## bmad_folder - .bmad directory location
+
+# Module-specific configuration fields
+
+# INTERACTIVE: Ask user where creative writing outputs should be saved
+creative_output_folder:
+  prompt: 'Where should creative writing outputs be saved?'
+  default: 'docs/creative-writing'
+  result: '{project-root}/{value}'
+  description: 'Main folder for all creative writing outputs'
+
+# STATIC: Derived output folders (no user prompt needed)
+manuscripts_folder:
+  result: '{creative_output_folder}/manuscripts'
+
+characters_folder:
+  result: '{creative_output_folder}/characters'
+
+worldbuilding_folder:
+  result: '{creative_output_folder}/worldbuilding'
+
+outlines_folder:
+  result: '{creative_output_folder}/outlines'
+
+drafts_folder:
+  result: '{creative_output_folder}/drafts'
+
+published_folder:
+  result: '{creative_output_folder}/published'
+
+# STATIC: Module paths
+module_path:
+  result: '{project-root}/{bmad_folder}/cw'
+
+agents_path:
+  result: '{module_path}/agents'
+
+workflows_path:
+  result: '{module_path}/workflows'
+
+tasks_path:
+  result: '{module_path}/tasks'
+
+templates_path:
+  result: '{module_path}/templates'
+
+checklists_path:
+  result: '{module_path}/checklists'
+
+data_path:
+  result: '{module_path}/data'
+
+# INTERACTIVE: Default writing preferences
+default_genre:
+  prompt: 'What is your primary writing genre?'
+  default: 'fantasy'
+  result: '{value}'
+  description: 'Default genre for new projects'
+  single-select:
+    - value: 'fantasy'
+      label: 'Fantasy - Magic, adventure, epic worldbuilding'
+    - value: 'scifi'
+      label: 'Science Fiction - Technology, space, future worlds'
+    - value: 'mystery'
+      label: 'Mystery - Crime, investigation, puzzles'
+    - value: 'thriller'
+      label: 'Thriller - Suspense, action, high stakes'
+    - value: 'romance'
+      label: 'Romance - Love stories, relationships'
+    - value: 'horror'
+      label: 'Horror - Fear, suspense, supernatural'
+    - value: 'literary'
+      label: 'Literary Fiction - Character-driven, artistic'
+    - value: 'general'
+      label: 'General Fiction - No specific genre'
+
+default_word_count:
+  prompt: 'Default target word count for novels?'
+  default: '80000'
+  result: '{value}'
+  description: 'Default word count target for novel projects'
+
+default_pov:
+  prompt: 'Default point of view for fiction?'
+  default: 'third-person-limited'
+  result: '{value}'
+  description: 'Default narrative perspective'
+  single-select:
+    - value: 'first-person'
+      label: 'First Person - I/me narrative'
+    - value: 'third-person-limited'
+      label: 'Third Person Limited - One character perspective'
+    - value: 'third-person-omniscient'
+      label: 'Third Person Omniscient - All-knowing narrator'
+    - value: 'second-person'
+      label: 'Second Person - You narrative (experimental)'
+
+default_tense:
+  prompt: 'Default narrative tense?'
+  default: 'past'
+  result: '{value}'
+  description: 'Default verb tense for narration'
+  single-select:
+    - value: 'past'
+      label: 'Past Tense - Standard storytelling'
+    - value: 'present'
+      label: 'Present Tense - Immediate, contemporary feel'
+
+# STATIC: Feature flags
+kdp_integration:
+  result: true
+  description: 'Enable Amazon KDP publishing integration'
+
+cover_design_enabled:
+  result: true
+  description: 'Enable cover design workflows'
+
+beta_reader_simulation:
+  result: true
+  description: 'Enable beta reader feedback simulation'
+
+# STATIC: Module metadata
+module_version:
+  result: '2.0.0'
+
+slashPrefix:
+  result: 'cw'
+
+# Installation notes
+installation_notes:
+  - 'All agents will be available as: /bmad:cw:agents:{agent-name}'
+  - 'All workflows will be available as: /bmad:cw:workflows:{workflow-name}'
+  - 'Configuration can be customized in: {project-root}/{bmad_folder}/cw/config.yaml'
+  - 'Start with: /bmad:cw:agents:bmad-orchestrator for guided workflows'
